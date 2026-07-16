@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — HakoStar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <a href="../index.html" class="navbar-brand px-2 pb-4 block">HakoStar</a>
+      <a href="dashboard.html" class="sidebar-link active">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="events.html" class="sidebar-link">
+        <span class="material-symbols-outlined">event</span> Events
+      </a>
+      <a href="bands.html" class="sidebar-link">
+        <span class="material-symbols-outlined">groups</span> Bands
+      </a>
+      <a href="users.html" class="sidebar-link">
+        <span class="material-symbols-outlined">people</span> Users
+      </a>
+      <a href="#" id="logout-link" class="sidebar-link mt-auto" style="color: var(--error);">
+        <span class="material-symbols-outlined">logout</span> Logout
+      </a>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <button id="sidebar-toggle" class="btn btn-ghost btn-icon" style="display:none;">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <h1 class="text-xl md:text-2xl" style="color: var(--text-primary);">Dashboard</h1>
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" class="btn btn-ghost btn-icon" title="Ganti tema">
+            <span class="material-symbols-outlined" style="font-size:20px;">dark_mode</span>
+          </button>
+          <div class="btn btn-secondary btn-sm" style="cursor:default;">
+            <span class="material-symbols-outlined" style="font-size:18px;">account_circle</span>
+            <span id="admin-username">Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="stat-card flex items-center gap-4">
+          <div class="stat-icon-wrap" style="background: var(--primary-soft); color: var(--primary);">
+            <span class="material-symbols-outlined">event</span>
+          </div>
+          <div>
+            <div class="text-xs" style="color: var(--text-secondary);">Total Event</div>
+            <div class="stat-card-value" id="stat-events">–</div>
+          </div>
+        </div>
+        <div class="stat-card flex items-center gap-4">
+          <div class="stat-icon-wrap" style="background: var(--accent-soft, var(--primary-soft)); color: var(--accent);">
+            <span class="material-symbols-outlined">groups</span>
+          </div>
+          <div>
+            <div class="text-xs" style="color: var(--text-secondary);">Total Band</div>
+            <div class="stat-card-value" id="stat-bands">–</div>
+          </div>
+        </div>
+        <div class="stat-card flex items-center gap-4">
+          <div class="stat-icon-wrap" style="background: var(--success-soft, var(--primary-soft)); color: var(--success);">
+            <span class="material-symbols-outlined">people</span>
+          </div>
+          <div>
+            <div class="text-xs" style="color: var(--text-secondary);">Total User</div>
+            <div class="stat-card-value" id="stat-users">–</div>
+          </div>
+        </div>
+        <div class="stat-card flex items-center gap-4">
+          <div class="stat-icon-wrap" style="background: var(--error-soft); color: var(--error);">
+            <span class="material-symbols-outlined">confirmation_number</span>
+          </div>
+          <div>
+            <div class="text-xs" style="color: var(--text-secondary);">Tiket Terjual</div>
+            <div class="stat-card-value" id="stat-tickets">–</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent events -->
+      <div class="card p-5">
+        <div class="admin-table-toolbar" style="margin-bottom: 1rem;">
+          <h2 class="text-base font-bold" style="color: var(--text-primary);">Event Terbaru</h2>
+          <a href="events.html" class="nav-link" style="color: var(--primary);">Lihat semua →</a>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Judul Event</th>
+                <th>Tanggal</th>
+                <th>Venue</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recent-events-body">
+              <tr><td colspan="4" class="text-center py-6" style="color: var(--text-muted);">Memuat…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../mock/admin-dashboard.mock.js"></script>
+  <script src="../js/admin/dashboard.js"></script>
+</body>
+</html>

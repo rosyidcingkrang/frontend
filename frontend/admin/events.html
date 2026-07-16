@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Event — Admin HakoStar</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <a href="../index.html" class="navbar-brand px-2 pb-4 block">HakoStar</a>
+      <a href="dashboard.html" class="sidebar-link">
+        <span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+      <a href="events.html" class="sidebar-link active">
+        <span class="material-symbols-outlined">event</span> Events
+      </a>
+      <a href="bands.html" class="sidebar-link">
+        <span class="material-symbols-outlined">groups</span> Bands
+      </a>
+      <a href="users.html" class="sidebar-link">
+        <span class="material-symbols-outlined">people</span> Users
+      </a>
+      <a href="#" id="logout-link" class="sidebar-link mt-auto" style="color: var(--error);">
+        <span class="material-symbols-outlined">logout</span> Logout
+      </a>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1 class="text-xl md:text-2xl" style="color: var(--text-primary);">Kelola Event</h1>
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" class="btn btn-ghost btn-icon" title="Ganti tema">
+            <span class="material-symbols-outlined" style="font-size:20px;">dark_mode</span>
+          </button>
+          <div class="btn btn-secondary btn-sm" style="cursor:default;">
+            <span class="material-symbols-outlined" style="font-size:18px;">account_circle</span>
+            <span id="admin-username">Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5">
+        <div class="admin-table-toolbar">
+          <div class="flex items-center gap-2 flex-wrap">
+            <input type="text" id="search-input" class="form-input" style="max-width:220px;" placeholder="Cari judul event…">
+            <select id="status-filter" class="form-input" style="max-width:160px;">
+              <option value="">Semua status</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="live">Live</option>
+              <option value="past">Past</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btn-add-event">
+            <span class="material-symbols-outlined" style="font-size:18px;">add</span> Tambah Event
+          </button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Poster</th>
+                <th>Judul</th>
+                <th>Tanggal</th>
+                <th>Venue</th>
+                <th>Slot</th>
+                <th>Status</th>
+                <th style="text-align:right;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="events-table-body">
+              <tr><td colspan="7" class="text-center py-6" style="color: var(--text-muted);">Memuat…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="pagination" class="flex items-center gap-1.5 justify-center mt-6"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Form Event -->
+  <div class="modal-overlay hidden" id="event-modal">
+    <div class="modal-box" style="max-width: 640px; max-height: 88vh; overflow-y: auto;">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-lg font-bold" id="event-modal-title" style="color: var(--text-primary);">Tambah Event</h2>
+        <button class="btn btn-ghost btn-icon" id="event-modal-close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form id="event-form">
+        <input type="hidden" id="f-event-id">
+
+        <div class="form-group mb-3">
+          <label class="form-label">Judul Event</label>
+          <input type="text" id="f-title" class="form-input" placeholder="Contoh: HakoStar Live Night Vol.4" required>
+          <div class="form-error-text" id="err-title"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-3">
+          <div class="form-group">
+            <label class="form-label">Tanggal</label>
+            <input type="date" id="f-date" class="form-input" required>
+            <div class="form-error-text" id="err-date"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Venue Note</label>
+            <input type="text" id="f-venue" class="form-input" placeholder="Contoh: Hall A, Lt 2">
+          </div>
+        </div>
+
+        <div class="form-group mb-4">
+          <label class="form-label">Poster (opsional, jpeg/png, maks 2MB)</label>
+          <div class="dropzone" id="poster-dropzone">
+            <img id="poster-preview" class="dropzone-preview hidden" alt="Preview poster">
+            <div id="poster-dropzone-text">
+              <span class="material-symbols-outlined" style="font-size:28px;">upload</span>
+              <div class="text-sm mt-1">Seret file ke sini atau klik untuk pilih</div>
+            </div>
+            <input type="file" id="f-poster" accept="image/jpeg,image/png" class="hidden">
+          </div>
+        </div>
+
+        <div id="slots-section">
+          <div class="flex items-center justify-between mb-2">
+            <label class="form-label">Line-up / Performance Slots</label>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-add-slot">
+              <span class="material-symbols-outlined" style="font-size:16px;">add</span> Tambah Slot
+            </button>
+          </div>
+          <div id="slot-list"></div>
+          <p class="form-hint" id="slots-hint">Minimal 1 slot band diperlukan untuk event baru.</p>
+        </div>
+
+        <div class="flex justify-end gap-2 mt-6">
+          <button type="button" class="btn btn-secondary btn-sm" id="event-modal-cancel">Batal</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-save-event">Simpan Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../mock/admin-events.mock.js"></script>
+  <script src="../js/admin/events.js"></script>
+</body>
+</html>
